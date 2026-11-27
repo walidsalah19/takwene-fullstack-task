@@ -16,6 +16,7 @@ public sealed class TakweneDbContext(DbContextOptions<TakweneDbContext> options)
     public DbSet<TrackDistribution> TrackDistributions => Set<TrackDistribution>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
+
     {
         modelBuilder.Entity<Artist>(entity =>
         {
