@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { TrackService } from '../services/track.service';
 import { TrackStatus, TrackSummary } from '../models/track';
 
@@ -16,7 +16,10 @@ export class TrackListComponent implements OnInit {
   loading = true;
   errorMessage = '';
 
-  constructor(private readonly trackService: TrackService) {}
+  constructor(
+    private readonly trackService: TrackService,
+    private readonly changeDetector: ChangeDetectorRef,
+  ) {}
 
   ngOnInit(): void {
     this.loadTracks();
@@ -35,13 +38,16 @@ export class TrackListComponent implements OnInit {
     this.trackService.getTracks(this.selectedStatus || undefined).subscribe({
       next: (tracks) => {
         this.tracks = tracks;
+        this.changeDetector.markForCheck();
       },
       error: (error: HttpErrorResponse) => {
         this.errorMessage = error.error?.detail ?? 'Tracks could not be loaded. Please try again.';
         this.loading = false;
+        this.changeDetector.markForCheck();
       },
       complete: () => {
         this.loading = false;
+        this.changeDetector.markForCheck();
       },
     });
   }

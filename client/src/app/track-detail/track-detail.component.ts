@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { EMPTY, catchError, switchMap } from 'rxjs';
 import { TrackDetail } from '../models/track';
@@ -19,6 +19,7 @@ export class TrackDetailComponent implements OnInit {
   constructor(
     private readonly route: ActivatedRoute,
     private readonly trackService: TrackService,
+    private readonly changeDetector: ChangeDetectorRef,
   ) {}
 
   ngOnInit(): void {
@@ -27,10 +28,12 @@ export class TrackDetailComponent implements OnInit {
         switchMap((params) => {
           this.loading = true;
           this.errorMessage = '';
+          this.changeDetector.markForCheck();
           return this.trackService.getTrack(Number(params.get('id'))).pipe(
             catchError((error: HttpErrorResponse) => {
               this.errorMessage = error.error?.detail ?? 'Track details could not be loaded.';
               this.loading = false;
+              this.changeDetector.markForCheck();
               return EMPTY;
             }),
           );
@@ -40,6 +43,7 @@ export class TrackDetailComponent implements OnInit {
         next: (track) => {
           this.track = track;
           this.loading = false;
+          this.changeDetector.markForCheck();
         },
       });
   }
