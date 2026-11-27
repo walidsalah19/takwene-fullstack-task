@@ -1,0 +1,6 @@
+@TakweneApi = https://localhost:7273
+
+GET {{TakweneApi}}/api/tracks
+Accept: application/json
+
+###
