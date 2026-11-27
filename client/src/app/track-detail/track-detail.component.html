@@ -1,0 +1,55 @@
+<a class="back-link" routerLink="/">← Back to tracks</a>
+
+<p *ngIf="loading" class="notice" role="status">Loading track details…</p>
+<p *ngIf="!loading && errorMessage" class="notice error" role="alert">{{ errorMessage }}</p>
+
+<ng-container *ngIf="!loading && !errorMessage && track">
+  <section class="track-card">
+    <p class="eyebrow">{{ track.genre }}</p>
+    <div class="title-row">
+      <div>
+        <h1>{{ track.title }}</h1>
+        <p class="artist">{{ track.artistName }}</p>
+      </div>
+      <span class="status" [attr.data-status]="track.status">{{ track.status }}</span>
+    </div>
+    <dl class="metadata">
+      <div>
+        <dt>ISRC</dt>
+        <dd>{{ track.isrc }}</dd>
+      </div>
+      <div>
+        <dt>Release date</dt>
+        <dd>{{ track.releaseDate | date: 'mediumDate' }}</dd>
+      </div>
+      <div>
+        <dt>Artist ID</dt>
+        <dd>{{ track.artistId }}</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="distribution-section">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">DELIVERY</p>
+        <h2>DSP distributions</h2>
+      </div>
+      <span class="count">{{ track.distributions.length }} platforms</span>
+    </div>
+    <div *ngIf="track.distributions.length === 0" class="empty-state">
+      <p>This track has not been submitted to any DSPs yet.</p>
+    </div>
+    <div *ngIf="track.distributions.length > 0" class="distribution-list">
+      <div class="distribution-row" *ngFor="let distribution of track.distributions">
+        <div>
+          <strong>{{ distribution.dspName }}</strong>
+          <span>Submitted {{ distribution.submittedAt | date: 'mediumDate' }}</span>
+        </div>
+        <span class="distribution-status" [attr.data-status]="distribution.status">
+          {{ distribution.status }}
+        </span>
+      </div>
+    </div>
+  </section>
+</ng-container>

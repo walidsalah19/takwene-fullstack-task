@@ -1,0 +1,162 @@
+:host {
+  display: block;
+  padding-top: 2rem;
+}
+
+.back-link {
+  color: #9c5730;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.track-card,
+.distribution-section {
+  margin-top: 1.5rem;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border: 1px solid #e8e2dc;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 12px 30px #32271b0a;
+}
+
+.eyebrow {
+  margin: 0 0 0.55rem;
+  color: #b16a3d;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.title-row,
+.section-heading,
+.distribution-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+h1,
+h2,
+.artist {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: -0.05em;
+}
+
+.artist {
+  margin-top: 0.35rem;
+  color: #6f6b66;
+}
+
+.status,
+.distribution-status {
+  display: inline-flex;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  background: #f0eeeb;
+  color: #57534f;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status[data-status='Submitted'],
+.distribution-status[data-status='Pending'] {
+  background: #fff1d9;
+  color: #946021;
+}
+
+.status[data-status='Distributed'],
+.distribution-status[data-status='Live'] {
+  background: #e4f4ec;
+  color: #2f714f;
+}
+
+.distribution-status[data-status='Rejected'] {
+  background: #fde9e7;
+  color: #a1332c;
+}
+
+.metadata {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 2rem 0 0;
+  padding-top: 1.4rem;
+  border-top: 1px solid #f0ece8;
+}
+
+.metadata dt {
+  color: #817a73;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.metadata dd {
+  margin: 0.35rem 0 0;
+  font-weight: 650;
+}
+
+.section-heading {
+  margin-bottom: 1rem;
+}
+
+.section-heading h2 {
+  font-size: 1.35rem;
+}
+
+.count {
+  color: #817a73;
+  font-size: 0.85rem;
+}
+
+.distribution-list {
+  border-top: 1px solid #f0ece8;
+}
+
+.distribution-row {
+  padding: 1rem 0;
+  border-bottom: 1px solid #f0ece8;
+}
+
+.distribution-row:last-child {
+  border-bottom: 0;
+}
+
+.distribution-row div {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.distribution-row div span,
+.empty-state,
+.notice {
+  color: #6f6b66;
+}
+
+.empty-state,
+.notice {
+  padding: 1rem;
+  border-radius: 0.7rem;
+  background: #faf8f6;
+}
+
+.error {
+  color: #a1332c;
+}
+
+@media (max-width: 600px) {
+  .metadata {
+    grid-template-columns: 1fr;
+  }
+}

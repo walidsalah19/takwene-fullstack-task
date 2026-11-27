@@ -1,0 +1,70 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.app-shell {
+  width: min(1120px, calc(100% - 3rem));
+  margin: 0 auto;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 5.2rem;
+  border-bottom: 1px solid #e8e2dc;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: #24211f;
+  font-size: 1.15rem;
+  font-weight: 850;
+  letter-spacing: -0.05em;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border-radius: 0.6rem;
+  background: #282421;
+  color: #fff;
+  font-family: Georgia, serif;
+  font-size: 1.2rem;
+  font-style: italic;
+}
+
+.brand-caption {
+  display: block;
+  margin-top: 0.08rem;
+  color: #8a8179;
+  font-size: 0.55rem;
+  letter-spacing: 0.12em;
+}
+
+.topbar-label,
+footer {
+  color: #827a73;
+  font-size: 0.82rem;
+}
+
+main {
+  min-height: calc(100vh - 9rem);
+}
+
+footer {
+  padding: 1.5rem 0;
+  border-top: 1px solid #e8e2dc;
+}
+
+@media (max-width: 600px) {
+  .app-shell {
+    width: calc(100% - 2rem);
+  }
+}

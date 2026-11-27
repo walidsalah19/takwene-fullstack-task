@@ -1,0 +1,44 @@
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">CATALOG</p>
+    <h1>Tracks</h1>
+    <p class="intro">Explore releases and their distribution progress.</p>
+  </div>
+  <label class="filter">
+    <span>Filter by status</span>
+    <select [value]="selectedStatus" (change)="onStatusChange($event)">
+      <option value="">All statuses</option>
+      <option *ngFor="let status of statuses" [value]="status">{{ status }}</option>
+    </select>
+  </label>
+</section>
+
+<p *ngIf="loading" class="notice" role="status">Loading tracks…</p>
+<p *ngIf="!loading && errorMessage" class="notice error" role="alert">{{ errorMessage }}</p>
+<div *ngIf="!loading && !errorMessage && tracks.length === 0" class="empty-state">
+  <h2>No tracks found</h2>
+  <p>Try another status filter.</p>
+</div>
+
+<div *ngIf="!loading && !errorMessage && tracks.length > 0" class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Track</th>
+        <th>Artist</th>
+        <th>Genre</th>
+        <th>Status</th>
+        <th><span class="visually-hidden">Details</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let track of tracks">
+        <td class="track-title">{{ track.title }}</td>
+        <td>{{ track.artistName }}</td>
+        <td>{{ track.genre }}</td>
+        <td><span class="status" [attr.data-status]="track.status">{{ track.status }}</span></td>
+        <td><a class="detail-link" [routerLink]="['/tracks', track.id]">View details <span aria-hidden="true">→</span></a></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
