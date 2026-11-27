@@ -9,7 +9,7 @@ public sealed class TakweneDbContextFactory : IDesignTimeDbContextFactory<Takwen
     {
         var connectionString =
             Environment.GetEnvironmentVariable("ConnectionStrings__Takwene")
-            ?? "Server=(localdb)\\MSSQLLocalDB;Database=Takwene;Trusted_Connection=True;TrustServerCertificate=True;MultipleActiveResultSets=true";
+            ?? "Server=DESKTOP-E1NR634\\SQLEXPRESS;Database=Takwene;Trusted_Connection=True;TrustServerCertificate=True;MultipleActiveResultSets=true";
         var options = new DbContextOptionsBuilder<TakweneDbContext>()
             .UseSqlServer(connectionString)
             .Options;
