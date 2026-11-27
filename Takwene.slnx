@@ -1,0 +1,13 @@
+<Solution>
+  <Project Path="Takwene.Api/Takwene.Api.csproj" />
+  <Project Path="Takwene.Application/Takwene.Application.csproj" />
+  <Project Path="Takwene.Domain/Takwene.Domain.csproj" />
+  <Project Path="Takwene.Infrastructure/Takwene.Infrastructure.csproj" />
+  <Folder Name="/tests/">
+    <Project Path="tests/Takwene.Application.Tests/Takwene.Application.Tests.csproj" />
+  </Folder>
+  <Project Path="client/Takwene.Client.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+</Solution>
