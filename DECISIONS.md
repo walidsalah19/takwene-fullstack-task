@@ -17,8 +17,12 @@ My input in this session was the task scope, the request to review the execution
 - Unexpected server errors return generic ProblemDetails and are logged without returning exception details. Development CORS is limited to the configured Angular origins.
 - Remaining coursework limitations: the shared demo identity is not suitable for production, there is no login rate limiting or role system, and deployment hosts should configure `AllowedHosts`, HTTPS, secrets, and CORS for their own environment.
 
-## 3. One thing AI got wrong and had to fix
+## 3. AI-generated issues found and fixed
 
 The initial dependency choice added Swashbuckle 11 while retaining the template's `Microsoft.AspNetCore.OpenApi` 10 package. Their `Microsoft.OpenApi` dependency ranges conflicted (`NU1107`), so the generated dependency set could not restore. I removed the unused template OpenAPI package and kept Swashbuckle for Swagger UI and the Bearer authorization button.
 
 During setup I also found that the template included an unused `jest-editor-support` dependency declared as `"*"`. It pulled a prerelease Jest dependency tree that caused npm to fail with `Invalid Version`; the unused package was removed so the Angular install and build could complete.
+
+During browser testing, the API returned all eight tracks, but the Angular list remained on its loading state. The components updated ordinary fields inside RxJS subscriptions without scheduling change detection in this zoneless Angular setup. I added `ChangeDetectorRef.markForCheck()` to the list and detail response handlers and a regression test for asynchronously rendering the track list.
+
+The API now calls EF Core `Database.MigrateAsync()` at startup. The existing `InitialCreate` migration is reused; `EnsureCreated()` was avoided because it bypasses migration history and can conflict with later migrations.
