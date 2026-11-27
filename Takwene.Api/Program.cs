@@ -2,10 +2,12 @@ using System.Text;
 using System.Text.Json.Serialization;
 using Takwene.Api.Infrastructure;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
 using Takwene.Application.Services;
 using Takwene.Infrastructure;
+using Takwene.Infrastructure.Persistence;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -79,6 +81,31 @@ if (builder.Environment.IsDevelopment())
 }
 
 var app = builder.Build();
+
+await using (var scope = app.Services.CreateAsyncScope())
+{
+    var dbContext = scope.ServiceProvider.GetRequiredService<TakweneDbContext>();
+    var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
+    var availableMigrations = dbContext.Database.GetMigrations().ToArray();
+
+    logger.LogInformation(
+        "Ensuring the Takwene database exists and applying up to {MigrationCount} migration(s).",
+        availableMigrations.Length);
+
+    await dbContext.Database.MigrateAsync();
+
+    var appliedMigrations = await dbContext.Database.GetAppliedMigrationsAsync();
+    var pendingMigrations = await dbContext.Database.GetPendingMigrationsAsync();
+    logger.LogInformation(
+        "Takwene database is ready. {AppliedCount} migration(s) applied; {PendingCount} pending.",
+        appliedMigrations.Count(),
+        pendingMigrations.Count());
+
+    if (pendingMigrations.Any())
+    {
+        throw new InvalidOperationException("Database migration completed with pending migrations.");
+    }
+}
 
 app.UseExceptionHandler();
 if (app.Environment.IsDevelopment())

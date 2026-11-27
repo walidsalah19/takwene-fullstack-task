@@ -34,7 +34,9 @@ Set-Location ..
 
 ## Database
 
-Create/update the schema and seed the sample artists, DSPs, tracks, and distributions:
+The API applies EF Core migrations during startup. This creates the database if it does not exist and applies any pending migrations, including the initial schema and sample seed data.
+
+To apply migrations manually instead:
 
 ```powershell
 dotnet ef database update `
